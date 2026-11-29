@@ -385,8 +385,74 @@
 .oh-chip { padding: 8px 12px 6px; border: 1px solid var(--oh-blue); border-radius: 999px; background: var(--oh-paper); color: var(--oh-blue-text); font: 500 13.5px/1 var(--oh-font); cursor: pointer; }
 .oh-chip:hover { background: var(--oh-blue-tint); }
 
+/* @section patterns */
+/* 1 Notifications: SMS with a deep link, advisor bell */
+.oh-sms { display: grid; gap: 8px; padding: 12px 14px 14px; background: var(--oh-paper); border: 1px solid var(--oh-line); border-radius: 14px; font: 400 14.5px/1.45 var(--oh-font); }
+.oh-sms p { margin: 0; }
+.oh-sms__head { display: flex; align-items: center; gap: 8px; font: 600 13px/1 var(--oh-font); }
+.oh-sms__head .oh-caption { margin-left: auto; }
+.oh-sms__head .oh-logo__mark { width: 22px; height: 22px; }
+.oh-sms__link { color: var(--oh-blue-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.oh-bell { position: relative; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--oh-navy-line); border-radius: 6px; background: transparent; color: var(--oh-paper); cursor: pointer; }
+.oh-bell .oh-count { position: absolute; top: -7px; right: -7px; }
+/* 2 Cards: repair card with photo and decision buttons */
+.oh-photo { display: grid; place-items: center; align-content: center; gap: 6px; aspect-ratio: 16 / 9; border-radius: var(--oh-radius-sm); background: repeating-linear-gradient(135deg, var(--oh-blue-tint) 0 10px, #dbe8f2 10px 20px); color: var(--oh-blue-text); font: 500 11.5px/1 var(--oh-font-mono); }
+.oh-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* 3 Inline help box: term + popover */
+.oh-term { padding: 0; border: 0; background: none; font: inherit; color: var(--oh-blue-text); text-decoration: underline dotted 2px; text-underline-offset: 4px; cursor: help; }
+.oh-term[aria-expanded="true"] { text-decoration-style: solid; }
+.oh-popover { position: relative; display: grid; gap: 6px; margin-top: 4px; padding: 12px 14px; background: var(--oh-paper); border: 1px solid var(--oh-blue); border-radius: var(--oh-radius); box-shadow: var(--oh-shadow-pop); font: 400 14px/1.45 var(--oh-font); }
+.oh-popover::before { content: ""; position: absolute; top: -7px; left: var(--arrow, 40px); width: 12px; height: 12px; background: var(--oh-paper); border-left: 1px solid var(--oh-blue); border-top: 1px solid var(--oh-blue); transform: rotate(45deg); }
+.oh-popover p { margin: 0; }
+.oh-popover[hidden] { display: none; }
+/* 6 Dashboard: one lane per status */
+.oh-lane { display: grid; gap: 10px; align-content: start; }
+.oh-lane__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 2px solid var(--oh-navy); font: 600 14px/1.2 var(--oh-font); }
+/* 8 Chat: voice note with transcript */
+.oh-voice { display: flex; align-items: center; gap: 10px; min-width: 220px; padding: 8px; background: var(--oh-blue-tint); border-radius: var(--oh-radius); }
+.oh-bubble--me .oh-voice { background: var(--oh-navy-2); }
+.oh-voice__play { flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: var(--oh-blue); color: var(--oh-paper); display: grid; place-items: center; cursor: pointer; }
+.oh-voice__play .oh-icon { width: 14px; height: 14px; }
+.oh-voice__wave { flex: 1; display: flex; align-items: center; gap: 2px; height: 24px; }
+.oh-voice__wave i { flex: 1; height: var(--h); border-radius: 1px; background: #b7cfe3; }
+.oh-voice__wave i.is-on { background: var(--oh-blue-text); }
+.oh-voice__time { font: 500 11px/1 var(--oh-font-mono); color: var(--oh-blue-text); }
+.oh-bubble--me .oh-voice__time { color: var(--oh-blue-on-navy); }
+.oh-voice__transcript { margin: 8px 0 0; }
+/* 9 Locate on model: car drawing with numbered markers */
+.oh-car { background: var(--oh-paper); border: 1px solid var(--oh-line); border-radius: var(--oh-radius); padding: 12px; overflow: hidden; }
+.oh-car__stage { position: relative; transition: transform .25s ease; }
+.oh-car.is-zoomed .oh-car__stage { transform: scale(1.45); }
+.oh-car svg { display: block; width: 100%; height: auto; }
+.oh-car__shadow { fill: var(--oh-canvas); }
+.oh-car__body { fill: var(--oh-canvas); stroke: var(--oh-navy); stroke-width: 2; stroke-linejoin: round; }
+.oh-car__glass { fill: var(--oh-blue-tint); stroke: var(--oh-navy); stroke-width: 1.5; }
+.oh-car__line { fill: none; stroke: var(--oh-navy); stroke-width: 1.5; stroke-linecap: round; }
+.oh-car__tire { fill: var(--oh-navy); }
+.oh-car__rim { fill: var(--oh-paper); stroke: var(--oh-navy); stroke-width: 1.5; }
+.oh-marker { position: absolute; transform: translate(-50%, -50%); min-inline-size: 44px; min-block-size: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.oh-marker span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--oh-paper); background: var(--oh-navy); color: var(--oh-paper); font: 600 14px/1 var(--oh-font-mono); display: grid; place-items: center; box-shadow: 0 0 0 3px var(--edge, var(--oh-red)); }
+.oh-marker--amber { --edge: var(--oh-amber); }
+.oh-marker.is-far span { background: var(--oh-paper); color: var(--oh-navy); border-color: var(--oh-navy); border-style: dashed; }
+.oh-marker[aria-pressed="true"] span { outline: 3px solid var(--oh-blue); outline-offset: 3px; }
+.oh-finding[aria-current="true"] { border-color: var(--oh-blue); box-shadow: 0 0 0 2px rgba(63, 136, 197, .35); }
+/* 10 Camera switch: live feed frame */
+.oh-feed { position: relative; aspect-ratio: 16 / 10; border-radius: var(--oh-radius); background: var(--oh-navy); overflow: hidden; }
+.oh-feed .oh-car__stage { position: absolute; inset: 14% 8% 4%; transition: transform .25s ease; transform-origin: 27% 75%; }
+.oh-feed.is-zoomed .oh-car__stage { transform: scale(1.9); }
+.oh-feed .oh-car__shadow { fill: var(--oh-navy-2); }
+.oh-feed .oh-car__body { fill: var(--oh-navy-2); stroke: var(--oh-blue-on-navy); }
+.oh-feed .oh-car__glass { fill: var(--oh-navy); stroke: var(--oh-blue-on-navy); }
+.oh-feed .oh-car__line { stroke: var(--oh-blue-on-navy); }
+.oh-feed .oh-car__tire { fill: #0b1f2c; }
+.oh-feed .oh-car__rim { fill: var(--oh-navy-2); stroke: var(--oh-blue-on-navy); }
+.oh-feed__live { position: absolute; top: 10px; left: 10px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px 4px; border-radius: 4px; background: var(--oh-blue); color: var(--oh-paper); font: 600 11px/1 var(--oh-font-mono); letter-spacing: .06em; }
+.oh-feed__live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.oh-feed__label { position: absolute; left: 10px; bottom: 10px; z-index: 1; padding: 5px 8px 4px; border-radius: 4px; background: rgba(3, 43, 67, .8); color: var(--oh-paper); font: 500 12px/1 var(--oh-font-mono); }
+
 @media (prefers-reduced-motion: reduce) {
   .oh-btn, .oh-switch input, .oh-switch input::after { transition: none; }
+  .oh-car__stage, .oh-feed .oh-car__stage { transition: none; }
 }
 </style>
 
@@ -910,19 +976,236 @@ html { scroll-behavior: smooth; }
           <caption>OpenHood design patterns</caption>
           <thead><tr><th class="oh-num">#</th><th>Pattern</th><th>How we use it</th><th>Rationale</th><th>Reference</th></tr></thead>
           <tbody>
-            <tr><td class="oh-num">1</td><td><strong>Notifications</strong></td><td>Text with a link that opens the exact item to decide on.</td><td>Respond without a call.</td><td><a href="https://ui-patterns.com/patterns/Notifications" target="_blank" rel="noopener">ui-patterns.com/patterns/Notifications</a></td></tr>
-            <tr><td class="oh-num">2</td><td><strong>Cards</strong></td><td>One card per repair with photo, urgency, cost, and Approve/Decline.</td><td>Decide on each item separately.</td><td><a href="https://m3.material.io/components/cards" target="_blank" rel="noopener">m3.material.io/components/cards</a></td></tr>
-            <tr><td class="oh-num">3</td><td><strong>Inline Help Box</strong></td><td>Tap a term to see its definition in a popover or bottom sheet, without leaving the page.</td><td>Explains jargon in place.</td><td><a href="https://ui-patterns.com/patterns/InlineHelpBox" target="_blank" rel="noopener">ui-patterns.com/patterns/InlineHelpBox</a></td></tr>
-            <tr><td class="oh-num">4</td><td><strong>Steps Left</strong></td><td>Repair status tracker from check-in to ready for pickup.</td><td>Check status without calling.</td><td><a href="https://ui-patterns.com/patterns/StepsLeft" target="_blank" rel="noopener">ui-patterns.com/patterns/StepsLeft</a></td></tr>
-            <tr><td class="oh-num">5</td><td><strong>Slider</strong></td><td>Drag or tap a timeline (Now / 3 months / 6 months) to see the risk and cost of delaying a repair.</td><td>Makes urgency concrete.</td><td><a href="https://m3.material.io/components/sliders" target="_blank" rel="noopener">m3.material.io/components/sliders</a></td></tr>
-            <tr><td class="oh-num">6</td><td><strong>Dashboard</strong></td><td>Advisor view of all cars grouped by status.</td><td>See what is waiting at a glance.</td><td><a href="https://ui-patterns.com/patterns/Dashboard" target="_blank" rel="noopener">ui-patterns.com/patterns/Dashboard</a></td></tr>
-            <tr><td class="oh-num">7</td><td><strong>Navigation Tabs</strong></td><td>Bottom tab bar (My car / Inspection / Help) and a “Main page” button on every customer screen.</td><td>One consistent way to move between sections and get home.</td><td><a href="https://ui-patterns.com/patterns/NavigationTabs" target="_blank" rel="noopener">ui-patterns.com/patterns/NavigationTabs</a></td></tr>
-            <tr><td class="oh-num">8</td><td><strong>Chat</strong></td><td>Questions and technician replies for one repair in a single conversation, as text or voice with a transcript.</td><td>Ask without a phone call.</td><td><a href="https://ui-patterns.com/patterns/direct-messaging" target="_blank" rel="noopener">ui-patterns.com/patterns/direct-messaging</a></td></tr>
-            <tr><td class="oh-num">9</td><td><strong>“Locate on Model” (team pattern)</strong></td><td>Numbered markers on a vehicle model, each tied to one finding card; changing the view or zoom keeps the selected finding, and a findings list offers the same content without the model.</td><td>Shows which part and side of the car is affected.</td><td><span class="oh-small">Defined by the team; no external reference</span></td></tr>
-            <tr><td class="oh-num">10</td><td><strong>“Camera Switch” (team pattern)</strong></td><td>A row of camera angles above the live video; the selected angle is highlighted and the repair status stays visible.</td><td>See the part being worked on without losing track of progress.</td><td><span class="oh-small">Defined by the team; no external reference</span></td></tr>
+            <tr><td class="oh-num">1</td><td><strong><a href="#p-1">Notifications</a></strong></td><td>Text with a link that opens the exact item to decide on.</td><td>Respond without a call.</td><td><a href="https://ui-patterns.com/patterns/Notifications" target="_blank" rel="noopener">ui-patterns.com/patterns/Notifications</a></td></tr>
+            <tr><td class="oh-num">2</td><td><strong><a href="#p-2">Cards</a></strong></td><td>One card per repair with photo, urgency, cost, and Approve/Decline.</td><td>Decide on each item separately.</td><td><a href="https://m3.material.io/components/cards" target="_blank" rel="noopener">m3.material.io/components/cards</a></td></tr>
+            <tr><td class="oh-num">3</td><td><strong><a href="#p-3">Inline Help Box</a></strong></td><td>Tap a term to see its definition in a popover or bottom sheet, without leaving the page.</td><td>Explains jargon in place.</td><td><a href="https://ui-patterns.com/patterns/InlineHelpBox" target="_blank" rel="noopener">ui-patterns.com/patterns/InlineHelpBox</a></td></tr>
+            <tr><td class="oh-num">4</td><td><strong><a href="#p-4">Steps Left</a></strong></td><td>Repair status tracker from check-in to ready for pickup.</td><td>Check status without calling.</td><td><a href="https://ui-patterns.com/patterns/StepsLeft" target="_blank" rel="noopener">ui-patterns.com/patterns/StepsLeft</a></td></tr>
+            <tr><td class="oh-num">5</td><td><strong><a href="#p-5">Slider</a></strong></td><td>Drag or tap a timeline (Now / 3 months / 6 months) to see the risk and cost of delaying a repair.</td><td>Makes urgency concrete.</td><td><a href="https://m3.material.io/components/sliders" target="_blank" rel="noopener">m3.material.io/components/sliders</a></td></tr>
+            <tr><td class="oh-num">6</td><td><strong><a href="#p-6">Dashboard</a></strong></td><td>Advisor view of all cars grouped by status.</td><td>See what is waiting at a glance.</td><td><a href="https://ui-patterns.com/patterns/Dashboard" target="_blank" rel="noopener">ui-patterns.com/patterns/Dashboard</a></td></tr>
+            <tr><td class="oh-num">7</td><td><strong><a href="#p-7">Navigation Tabs</a></strong></td><td>Bottom tab bar (My car / Inspection / Help) and a “Main page” button on every customer screen.</td><td>One consistent way to move between sections and get home.</td><td><a href="https://ui-patterns.com/patterns/NavigationTabs" target="_blank" rel="noopener">ui-patterns.com/patterns/NavigationTabs</a></td></tr>
+            <tr><td class="oh-num">8</td><td><strong><a href="#p-8">Chat</a></strong></td><td>Questions and technician replies for one repair in a single conversation, as text or voice with a transcript.</td><td>Ask without a phone call.</td><td><a href="https://ui-patterns.com/patterns/direct-messaging" target="_blank" rel="noopener">ui-patterns.com/patterns/direct-messaging</a></td></tr>
+            <tr><td class="oh-num">9</td><td><strong><a href="#p-9">“Locate on Model” (team pattern)</a></strong></td><td>Numbered markers on a vehicle model, each tied to one finding card; changing the view or zoom keeps the selected finding, and a findings list offers the same content without the model.</td><td>Shows which part and side of the car is affected.</td><td><span class="oh-small">Defined by the team; no external reference</span></td></tr>
+            <tr><td class="oh-num">10</td><td><strong><a href="#p-10">“Camera Switch” (team pattern)</a></strong></td><td>A row of camera angles above the live video; the selected angle is highlighted and the repair status stays visible.</td><td>See the part being worked on without losing track of progress.</td><td><span class="oh-small">Defined by the team; no external reference</span></td></tr>
           </tbody>
         </table>
       </div>
+
+      <p class="g-lede" style="margin-top:28px">Each pattern below has a live sample built only from the components in this guide. Click the samples to try them.</p>
+
+      <h3 class="g-sub" id="p-1">01 · Notifications</h3>
+      <div class="bench">
+        <div class="phone-mini"><div class="body">
+          <div class="oh-label">SMS · customer phone</div>
+          <div class="oh-sms">
+            <div class="oh-sms__head"><span class="oh-logo__mark"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>OpenHood<span class="oh-caption">now</span></div>
+            <p>Hi Priya, Miguel finished inspecting your 2018 Honda Civic: 1 needs attention, 1 to plan soon. See photos and costs, then approve or decline each repair:</p>
+            <a class="oh-sms__link" href="#p-2">openhood.app/r/1048/review</a>
+          </div>
+          <p class="oh-caption" style="margin:0">The link opens “Review all repairs” for this visit, not the home page.</p>
+        </div></div>
+        <div class="oh-stack" style="flex:1 1 300px;max-width:420px">
+          <div class="oh-label">In app · advisor desk</div>
+          <div class="oh-topbar" style="border-radius:var(--oh-radius)"><span class="oh-topbar__section" style="border:0;padding:0">Service desk</span><span class="oh-topbar__end"><button class="oh-bell" type="button" aria-label="Notifications, 1 unread"><svg class="oh-icon"><use href="#i-bell"/></svg><span class="oh-count">1</span></button></span></div>
+          <div class="oh-toast" role="status"><span class="oh-toast__icon"><svg class="oh-icon"><use href="#i-check"/></svg></span><div style="flex:1"><b style="display:block;font-size:14.5px;font-weight:600">Priya approved front brakes · $260</b><span class="oh-toast__meta">Just now · RO-1048 moved to In repair</span></div></div>
+        </div>
+      </div>
+
+      <h3 class="g-sub" id="p-2">02 · Cards</h3>
+      <div class="bench" style="align-items:flex-start">
+        <article class="oh-finding" style="flex:1 1 280px;max-width:340px">
+          <div class="oh-photo" role="img" aria-label="Photo of the front left brake pad"><svg class="oh-icon"><use href="#i-camera"/></svg><span>Front left pad · 3 mm</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><h4 class="oh-h2">Front brake pads</h4><span class="oh-caption">Front left</span></div>
+          <span class="oh-status oh-status--red" style="justify-self:start">Needs attention</span>
+          <p class="oh-small" style="margin:0;color:var(--oh-ink)">Worn to 3 mm; the safe minimum is 4 mm. New pads restore even braking.</p>
+          <div class="oh-lines"><div><span>Parts</span><span>$140.00</span></div><div><span>Labor · 1.0 hr</span><span>$100.00</span></div><div><span>Tax</span><span>$20.00</span></div></div>
+          <div class="oh-total"><span class="oh-h3">Total</span><span class="oh-price">$260.00</span></div>
+          <div class="oh-card-actions"><button class="oh-btn oh-btn--primary" type="button">Approve</button><button class="oh-btn oh-btn--secondary" type="button">Decline</button></div>
+        </article>
+        <article class="oh-finding oh-finding--amber" style="flex:1 1 280px;max-width:340px">
+          <div class="oh-photo" role="img" aria-label="Photo of the rear right tire tread"><svg class="oh-icon"><use href="#i-camera"/></svg><span>Rear right tread · 3/32 in</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><h4 class="oh-h2">Rear tire tread</h4><span class="oh-caption">Rear right</span></div>
+          <div class="oh-cluster"><span class="oh-status oh-status--amber">Plan soon</span><span class="oh-status oh-status--info">Declined</span></div>
+          <p class="oh-small" style="margin:0;color:var(--oh-ink)">Tread is close to the limit. Plan a replacement in the next few months.</p>
+          <div class="oh-total"><span class="oh-h3">Total</span><span class="oh-price">$235.00</span></div>
+          <button class="oh-btn oh-btn--text" type="button" style="justify-self:start">Change decision</button>
+        </article>
+      </div>
+      <p class="oh-caption" style="margin-top:8px">Left: waiting for a decision. Right: after Decline, the card keeps its urgency and shows the decision.</p>
+
+      <h3 class="g-sub" id="p-3">03 · Inline Help Box</h3>
+      <div class="bench">
+        <div class="phone-mini"><div class="body">
+          <span class="oh-h3">What is wrong?</span>
+          <p class="oh-small" style="margin:0;color:var(--oh-ink)">The front pads are worn to 3 mm. If they wear further, metal can scratch the <button class="oh-term" type="button" aria-expanded="true" aria-controls="p-pop">brake rotor</button>.</p>
+          <div class="oh-popover" id="p-pop" role="dialog" aria-label="Brake rotor" style="--arrow:150px">
+            <b>Brake rotor</b>
+            <p>The metal disc the pads squeeze to slow the wheel. A scratched rotor may need replacing, which costs more than pads.</p>
+            <a href="#p-3" class="oh-sms__link" style="font-size:13px">More in Help</a>
+          </div>
+          <p class="oh-caption" style="margin:0">Tap the dotted term to open or close its definition.</p>
+        </div></div>
+      </div>
+
+      <h3 class="g-sub" id="p-4">04 · Steps Left</h3>
+      <div class="bench" style="align-items:flex-start">
+        <div class="oh-panel oh-stack" style="gap:10px;flex:1 1 300px;max-width:380px">
+          <div style="display:flex;justify-content:space-between"><span class="oh-h3">Waiting for your review</span><span class="oh-caption">3 of 5</span></div>
+          <ol class="oh-stages"><li class="is-done">Check-in</li><li class="is-done">Inspect</li><li aria-current="step">Your review</li><li>Repair</li><li>Pickup</li></ol>
+        </div>
+        <div class="oh-panel oh-stack" style="gap:10px;flex:1 1 300px;max-width:380px">
+          <div style="display:flex;justify-content:space-between"><span class="oh-h3">Ready for pickup</span><span class="oh-caption">5 of 5</span></div>
+          <ol class="oh-stages"><li class="is-done">Check-in</li><li class="is-done">Inspect</li><li class="is-done">Your review</li><li class="is-done">Repair</li><li aria-current="step">Pickup</li></ol>
+        </div>
+      </div>
+
+      <h3 class="g-sub" id="p-5">05 · Slider</h3>
+      <div class="bench">
+        <div class="oh-panel oh-stack" style="flex:1 1 320px;max-width:400px">
+          <div><div class="oh-label">Front brake pads · Miguel</div><span class="oh-h3">Can this repair wait?</span></div>
+          <div class="oh-timing" role="group" aria-label="Repair timing" id="p-timing">
+            <button type="button" aria-pressed="true" style="--c:var(--oh-teal)">Now</button>
+            <button type="button" aria-pressed="false" style="--c:var(--oh-amber)">3 months</button>
+            <button type="button" aria-pressed="false" style="--c:var(--oh-red)">6 months</button>
+          </div>
+          <div class="oh-stack" style="gap:4px" aria-live="polite">
+            <b id="p-timing-head">Lowest risk</b>
+            <span class="oh-small" id="p-timing-risk">Replacing pads now protects the brake disc (rotor) from further wear.</span>
+            <span class="oh-data" id="p-timing-cost">Now · $260</span>
+          </div>
+          <span class="oh-caption">Illustrative risk · Timing varies with actual condition</span>
+        </div>
+      </div>
+
+      <h3 class="g-sub" id="p-6">06 · Dashboard</h3>
+      <div class="bench col" style="background:#fff">
+        <div class="oh-board">
+          <div class="oh-lane">
+            <div class="oh-lane__head"><span>Needs update</span><span class="oh-count">1</span></div>
+            <article class="oh-wo">
+              <div class="oh-wo__head"><span>RO-1051</span><span class="oh-tag">Bay 04</span></div>
+              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Marcus Lee</span><span class="oh-small">2020 Toyota RAV4</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Engine air filter</span><span class="oh-data">$65</span><span class="oh-status oh-status--amber" style="justify-self:start">Plan soon</span></div></div>
+              <div class="oh-wo__foot"><span class="oh-wait"><svg class="oh-icon oh-icon--16"><use href="#i-clock"/></svg>5 min</span><button class="oh-btn oh-btn--primary oh-btn--sm" type="button">Send update</button></div>
+            </article>
+          </div>
+          <div class="oh-lane">
+            <div class="oh-lane__head"><span>Waiting for approval</span><span class="oh-count">2</span></div>
+            <article class="oh-wo">
+              <div class="oh-wo__head"><span>RO-1043</span><span class="oh-tag">Bay 01</span></div>
+              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Dana Ortiz</span><span class="oh-small">2016 Ford F-150</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Front brake rotors</span><span class="oh-data">$480</span><span class="oh-status oh-status--red" style="justify-self:start">Needs attention</span></div></div>
+              <div class="oh-wo__foot"><span class="oh-wait oh-wait--late"><svg class="oh-icon oh-icon--16"><use href="#i-clock"/></svg>42 min</span><span class="oh-caption">Sent 9:48</span></div>
+            </article><article class="oh-wo">
+              <div class="oh-wo__head"><span>RO-1048</span><span class="oh-tag">Bay 02</span></div>
+              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Priya Shah</span><span class="oh-small">2018 Honda Civic</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Front brake pads</span><span class="oh-data">$260</span><span class="oh-status oh-status--red" style="justify-self:start">Needs attention</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Rear tire tread</span><span class="oh-data">$235</span><span class="oh-status oh-status--amber" style="justify-self:start">Plan soon</span></div></div>
+              <div class="oh-wo__foot"><span class="oh-wait"><svg class="oh-icon oh-icon--16"><use href="#i-clock"/></svg>12 min</span><span class="oh-caption">Sent 10:18</span></div>
+            </article>
+          </div>
+          <div class="oh-lane">
+            <div class="oh-lane__head"><span>Approved – in repair</span><span class="oh-count">1</span></div>
+            <article class="oh-wo">
+              <div class="oh-wo__head"><span>RO-1039</span><span class="oh-tag">Bay 05</span></div>
+              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Grace Kim</span><span class="oh-small">2017 Mazda CX-5</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Rear brake pads</span><span class="oh-data">$240</span><span class="oh-status oh-status--red" style="justify-self:start">Needs attention</span></div></div>
+              <div class="oh-wo__foot"><span class="oh-wait"><svg class="oh-icon oh-icon--16"><use href="#i-clock"/></svg>1 h 05 min</span><button class="oh-btn oh-btn--secondary oh-btn--sm" type="button">Mark ready</button></div>
+            </article>
+          </div>
+          <div class="oh-lane">
+            <div class="oh-lane__head"><span>Ready for pickup</span><span class="oh-count">1</span></div>
+            <article class="oh-wo">
+              <div class="oh-wo__head"><span>RO-1035</span><span class="oh-tag">Lot</span></div>
+              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Leo Martins</span><span class="oh-small">2021 Kia Soul</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Oil change</span><span class="oh-data">$90</span><span class="oh-status oh-status--amber" style="justify-self:start">Plan soon</span></div></div>
+              <div class="oh-wo__foot"><span class="oh-wait"><svg class="oh-icon oh-icon--16"><use href="#i-clock"/></svg>25 min</span><span class="oh-caption">Texted 10:05</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <p class="oh-caption" style="margin-top:8px">One lane per visit status, longest wait first. The wait turns red after 30 minutes in Needs update or Waiting for approval.</p>
+
+      <h3 class="g-sub" id="p-7">07 · Navigation Tabs</h3>
+      <div class="bench">
+        <div class="phone-mini">
+          <div class="oh-topbar"><a class="oh-logo" href="#p-7"><span class="oh-logo__mark"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span><span class="oh-logo__word">OpenHood</span></a><span class="oh-topbar__end"><span class="oh-tag oh-tag--navy" style="box-shadow:inset 0 0 0 1px var(--oh-navy-line)">RO-1048</span></span></div>
+          <div class="body" style="min-height:200px">
+            <a class="oh-back" href="#p-7"><svg class="oh-icon oh-icon--16"><use href="#i-chevron-left"/></svg>Main page</a>
+            <h4 class="oh-h1">Front brake pads</h4>
+            <p class="oh-small" style="margin:0">Every customer screen below the main page has the same back link, and the tab bar stays on screen.</p>
+          </div>
+          <nav class="oh-tabbar" aria-label="Customer sample"><a href="#p-7"><svg class="oh-icon"><use href="#i-home"/></svg>My car</a><a href="#p-7" aria-current="page"><svg class="oh-icon"><use href="#i-car"/></svg>Inspection</a><a href="#p-7"><svg class="oh-icon"><use href="#i-help"/></svg>Help</a></nav>
+        </div>
+      </div>
+
+      <h3 class="g-sub" id="p-8">08 · Chat</h3>
+      <div class="bench">
+        <div class="oh-stack" style="flex:1 1 340px;max-width:420px">
+          <div class="oh-panel" style="background:var(--oh-blue-tint);border-color:transparent"><span class="oh-h3">Front brake pads</span><div class="oh-label" style="margin-top:4px">Miguel · Technician</div></div>
+          <div class="oh-bubble oh-bubble--me"><span class="oh-bubble__who">You · 11:28</span>Why do both pads need replacing?</div>
+          <div class="oh-bubble oh-bubble--them"><span class="oh-bubble__who">Miguel · Technician · 11:31</span>
+            <div class="oh-voice"><button class="oh-voice__play" type="button" aria-label="Play voice note"><svg class="oh-icon"><use href="#i-play"/></svg></button><span class="oh-voice__wave" aria-hidden="true"><i class="is-on" style="--h:6px"></i><i class="is-on" style="--h:10px"></i><i class="is-on" style="--h:16px"></i><i class="is-on" style="--h:12px"></i><i class="is-on" style="--h:20px"></i><i class="is-on" style="--h:14px"></i><i class="is-on" style="--h:8px"></i><i class="is-on" style="--h:18px"></i><i class="is-on" style="--h:22px"></i><i style="--h:12px"></i><i style="--h:9px"></i><i style="--h:15px"></i><i style="--h:19px"></i><i style="--h:11px"></i><i style="--h:7px"></i><i style="--h:13px"></i><i style="--h:17px"></i><i style="--h:10px"></i><i style="--h:6px"></i><i style="--h:12px"></i><i style="--h:16px"></i><i style="--h:9px"></i><i style="--h:14px"></i><i style="--h:8px"></i></span><span class="oh-voice__time">0:08</span></div>
+            <p class="oh-voice__transcript">“Pads are replaced in pairs so both front wheels brake evenly. Replacing one side can make the car pull.”</p>
+          </div>
+          <div class="oh-bubble oh-bubble--me"><span class="oh-bubble__who">You · 11:33</span>
+            <div class="oh-voice"><button class="oh-voice__play" type="button" aria-label="Play voice note"><svg class="oh-icon"><use href="#i-play"/></svg></button><span class="oh-voice__wave" aria-hidden="true"><i style="--h:6px"></i><i style="--h:10px"></i><i style="--h:16px"></i><i style="--h:12px"></i><i style="--h:20px"></i><i style="--h:14px"></i><i style="--h:8px"></i><i style="--h:18px"></i><i style="--h:22px"></i><i style="--h:12px"></i><i style="--h:9px"></i><i style="--h:15px"></i><i style="--h:19px"></i><i style="--h:11px"></i><i style="--h:7px"></i><i style="--h:13px"></i><i style="--h:17px"></i><i style="--h:10px"></i><i style="--h:6px"></i><i style="--h:12px"></i><i style="--h:16px"></i><i style="--h:9px"></i><i style="--h:14px"></i><i style="--h:8px"></i></span><span class="oh-voice__time">0:06</span></div>
+            <p class="oh-voice__transcript">Voice question</p>
+          </div>
+          <div class="oh-cluster"><button class="oh-chip" type="button">Can it wait?</button><button class="oh-chip" type="button">What does it cost?</button></div>
+        </div>
+      </div>
+
+      <h3 class="g-sub" id="p-9">09 · “Locate on Model” (team pattern)</h3>
+      <div class="bench" style="align-items:flex-start">
+        <div class="oh-stack" style="flex:1 1 320px;max-width:420px">
+          <div class="oh-segment" role="group" aria-label="Model view" id="p-view"><button type="button" aria-pressed="true" data-view="fl">Front-left view</button><button type="button" aria-pressed="false" data-view="rr">Rear-right view</button></div>
+          <div class="oh-car" id="p-car">
+            <div class="oh-car__stage">
+              <svg viewBox="0 0 320 200" role="img" aria-label="Car seen from the front left">
+              <ellipse class="oh-car__shadow" cx="160" cy="172" rx="140" ry="12"/>
+              <g id="p-car-g">
+                <path class="oh-car__body" d="M30 140 L40 110 Q46 98 64 96 L110 92 L140 64 Q148 56 162 56 L222 56 Q236 56 246 66 L274 96 Q292 100 294 116 L296 140 Q296 152 284 152 L42 152 Q30 152 30 140 Z"/>
+                <path class="oh-car__glass" d="M118 92 L146 66 Q150 62 158 62 L194 62 L194 92 Z"/>
+                <path class="oh-car__glass" d="M202 62 L222 62 Q232 62 240 70 L262 92 L202 92 Z"/>
+                <path class="oh-car__line" d="M198 94 L198 146 M120 96 L120 146 M44 120 L292 120"/>
+                <circle class="oh-car__tire" cx="88" cy="150" r="24"/><circle class="oh-car__rim" cx="88" cy="150" r="11"/>
+                <circle class="oh-car__tire" cx="242" cy="150" r="24"/><circle class="oh-car__rim" cx="242" cy="150" r="11"/>
+              </g>
+            </svg>
+              <button class="oh-marker" type="button" data-f="1" aria-pressed="true"><span>1</span></button>
+              <button class="oh-marker oh-marker--amber" type="button" data-f="2" aria-pressed="false"><span>2</span></button>
+            </div>
+            <p class="oh-label" style="margin:10px 0 0" id="p-car-cap">Front-left view · Selected 1 · Front left wheel</p>
+          </div>
+          <div class="oh-cluster"><button class="oh-btn oh-btn--secondary oh-btn--sm" type="button" id="p-zoom" aria-pressed="false">Zoom in</button><span class="oh-caption">Dashed marker = far side</span></div>
+        </div>
+        <div class="oh-stack" style="flex:1 1 260px;max-width:320px">
+          <article class="oh-finding" data-card="1" aria-current="true"><div style="display:flex;justify-content:space-between;gap:10px"><b>1 · Front brake pads</b><span class="oh-caption" data-side>Near side</span></div><span class="oh-small">Front left wheel</span><span class="oh-status oh-status--red" style="justify-self:start">Needs attention</span></article>
+          <article class="oh-finding oh-finding--amber" data-card="2" aria-current="false"><div style="display:flex;justify-content:space-between;gap:10px"><b>2 · Rear tire tread</b><span class="oh-caption" data-side>Far side</span></div><span class="oh-small">Rear right wheel</span><span class="oh-status oh-status--amber" style="justify-self:start">Plan soon</span></article>
+        </div>
+      </div>
+      <p class="oh-caption" style="margin-top:8px">Tap a marker, switch the view or zoom: the selected finding stays the same.</p>
+
+      <h3 class="g-sub" id="p-10">10 · “Camera Switch” (team pattern)</h3>
+      <div class="bench">
+        <div class="phone-mini"><div class="body">
+          <div class="oh-segment" role="group" aria-label="Camera angle" id="p-cam"><button type="button" aria-pressed="true" data-cam="Camera 1 · Bay overview">Bay overview</button><button type="button" aria-pressed="false" data-cam="Camera 2 · Front wheel">Front wheel</button></div>
+          <div class="oh-feed" id="p-feed">
+            <span class="oh-feed__live">LIVE</span>
+            <div class="oh-car__stage"><svg viewBox="0 0 320 200" role="img" aria-label="Live view of the car in Bay 02">
+              <ellipse class="oh-car__shadow" cx="160" cy="172" rx="140" ry="12"/>
+              <g>
+                <path class="oh-car__body" d="M30 140 L40 110 Q46 98 64 96 L110 92 L140 64 Q148 56 162 56 L222 56 Q236 56 246 66 L274 96 Q292 100 294 116 L296 140 Q296 152 284 152 L42 152 Q30 152 30 140 Z"/>
+                <path class="oh-car__glass" d="M118 92 L146 66 Q150 62 158 62 L194 62 L194 92 Z"/>
+                <path class="oh-car__glass" d="M202 62 L222 62 Q232 62 240 70 L262 92 L202 92 Z"/>
+                <path class="oh-car__line" d="M198 94 L198 146 M120 96 L120 146 M44 120 L292 120"/>
+                <circle class="oh-car__tire" cx="88" cy="150" r="24"/><circle class="oh-car__rim" cx="88" cy="150" r="11"/>
+                <circle class="oh-car__tire" cx="242" cy="150" r="24"/><circle class="oh-car__rim" cx="242" cy="150" r="11"/>
+              </g>
+            </svg></div>
+            <span class="oh-feed__label" id="p-feed-label">Camera 1 · Bay overview</span>
+          </div>
+          <div class="oh-panel oh-stack" style="gap:4px"><span class="oh-h3">Repair in progress</span><span class="oh-small">Miguel is replacing the front brake pads in Bay 02.</span></div>
+        </div></div>
+      </div>
+
+      <details class="code" data-css="patterns"><summary>CSS · Pattern samples</summary></details>
+
+      <p class="g-lede" style="margin-top:40px">The sections below show the shared building blocks these patterns are made from.</p>
 
       <h3 class="g-sub">Navigation · customer phone</h3>
       <div class="bench">
@@ -1146,6 +1429,60 @@ html { scroll-behavior: smooth; }
     e.currentTarget.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     document.getElementById("timing-out").textContent = tOut[b.textContent.trim()];
   });
+  // Pattern samples
+  document.querySelectorAll(".oh-term").forEach(t => t.addEventListener("click", () => {
+    const pop = document.getElementById(t.getAttribute("aria-controls"));
+    const open = t.getAttribute("aria-expanded") !== "true";
+    t.setAttribute("aria-expanded", String(open)); pop.hidden = !open;
+  }));
+  const pTiming = {
+    "Now": ["Lowest risk", "Replacing pads now protects the brake disc (rotor) from further wear.", "Now · $260"],
+    "3 months": ["Risk rises", "Pads keep wearing and braking response drops.", "Est. $260–$330"],
+    "6 months": ["May damage the rotor", "Metal can reach the rotor, and the rotor may need replacing.", "Est. $310–$520"]
+  };
+  document.getElementById("p-timing").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    e.currentTarget.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    const [h, r, c] = pTiming[b.textContent.trim()];
+    document.getElementById("p-timing-head").textContent = h;
+    document.getElementById("p-timing-risk").textContent = r;
+    document.getElementById("p-timing-cost").textContent = c;
+  });
+  const car = { view: "fl", sel: "1", zoom: false };
+  const spots = { fl: { 1: [88, 150, false], 2: [252, 98, true] }, rr: { 1: [252, 98, true], 2: [88, 150, false] } };
+  const where = { 1: "Front left wheel", 2: "Rear right wheel" };
+  function drawCar() {
+    const box = document.getElementById("p-car");
+    box.classList.toggle("is-zoomed", car.zoom);
+    document.getElementById("p-car-g").setAttribute("transform", car.view === "rr" ? "translate(320 0) scale(-1 1)" : "");
+    box.querySelectorAll(".oh-marker").forEach(m => {
+      const [x, y, far] = spots[car.view][m.dataset.f];
+      m.style.left = (x / 320 * 100) + "%"; m.style.top = (y / 200 * 100) + "%";
+      m.classList.toggle("is-far", far);
+      m.setAttribute("aria-pressed", String(m.dataset.f === car.sel));
+      m.setAttribute("aria-label", `Finding ${m.dataset.f}${far ? ", far side" : ""}`);
+    });
+    const [sx, sy] = spots[car.view][car.sel];
+    box.querySelector(".oh-car__stage").style.transformOrigin = `max(40%, ${sx / 320 * 100}%) ${sy / 200 * 100}%`;
+    document.querySelectorAll("[data-card]").forEach(c => {
+      c.setAttribute("aria-current", String(c.dataset.card === car.sel));
+      c.querySelector("[data-side]").textContent = spots[car.view][c.dataset.card][2] ? "Far side" : "Near side";
+    });
+    document.getElementById("p-car-cap").textContent = `${car.view === "fl" ? "Front-left" : "Rear-right"} view · Selected ${car.sel} · ${where[car.sel]}`;
+    const z = document.getElementById("p-zoom");
+    z.setAttribute("aria-pressed", String(car.zoom)); z.lastChild.textContent = car.zoom ? "Zoom out" : "Zoom in";
+  }
+  document.getElementById("p-car").addEventListener("click", e => { const m = e.target.closest(".oh-marker"); if (m) { car.sel = m.dataset.f; drawCar(); } });
+  document.getElementById("p-view").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { car.view = b.dataset.view; drawCar(); } });
+  document.getElementById("p-zoom").addEventListener("click", () => { car.zoom = !car.zoom; drawCar(); });
+  document.querySelectorAll("[data-card]").forEach(c => c.addEventListener("click", () => { car.sel = c.dataset.card; drawCar(); }));
+  drawCar();
+  document.getElementById("p-cam").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    document.getElementById("p-feed-label").textContent = b.dataset.cam;
+    document.getElementById("p-feed").classList.toggle("is-zoomed", b.dataset.cam.startsWith("Camera 2"));
+  });
+  document.querySelectorAll('#patterns a[href^="#p-"]').forEach(a => { if (!a.closest("table")) a.addEventListener("click", e => e.preventDefault()); });
   document.querySelectorAll('a[href="#patterns"]').forEach(a => a.addEventListener("click", e => e.preventDefault()));
 })();
 </script>
