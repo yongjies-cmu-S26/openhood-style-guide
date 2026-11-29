@@ -903,6 +903,27 @@ html { scroll-behavior: smooth; }
       <div class="g-sec-h"><span class="no">11</span><h2>Design patterns</h2></div>
       <p class="g-lede">Reusable pieces built from the elements above: navigation, status, cards, conversation and feedback.</p>
 
+      <h3 class="g-sub">Pattern catalog</h3>
+      <p class="g-lede">Design patterns are exemplary, generalizable solutions to specific types of design problems. These are the patterns OpenHood uses; the samples below show how they look.</p>
+      <div class="oh-table-wrap">
+        <table class="oh-table oh-table--compact">
+          <caption>OpenHood design patterns</caption>
+          <thead><tr><th class="oh-num">#</th><th>Pattern</th><th>How we use it</th><th>Rationale</th><th>Reference</th></tr></thead>
+          <tbody>
+            <tr><td class="oh-num">1</td><td><strong>Notifications</strong></td><td>Text with a link that opens the exact item to decide on.</td><td>Respond without a call.</td><td><a href="https://ui-patterns.com/patterns/Notifications" target="_blank" rel="noopener">ui-patterns.com/patterns/Notifications</a></td></tr>
+            <tr><td class="oh-num">2</td><td><strong>Cards</strong></td><td>One card per repair with photo, urgency, cost, and Approve/Decline.</td><td>Decide on each item separately.</td><td><a href="https://m3.material.io/components/cards" target="_blank" rel="noopener">m3.material.io/components/cards</a></td></tr>
+            <tr><td class="oh-num">3</td><td><strong>Inline Help Box</strong></td><td>Tap a term to see its definition in a popover or bottom sheet, without leaving the page.</td><td>Explains jargon in place.</td><td><a href="https://ui-patterns.com/patterns/InlineHelpBox" target="_blank" rel="noopener">ui-patterns.com/patterns/InlineHelpBox</a></td></tr>
+            <tr><td class="oh-num">4</td><td><strong>Steps Left</strong></td><td>Repair status tracker from check-in to ready for pickup.</td><td>Check status without calling.</td><td><a href="https://ui-patterns.com/patterns/StepsLeft" target="_blank" rel="noopener">ui-patterns.com/patterns/StepsLeft</a></td></tr>
+            <tr><td class="oh-num">5</td><td><strong>Slider</strong></td><td>Drag or tap a timeline (Now / 3 months / 6 months) to see the risk and cost of delaying a repair.</td><td>Makes urgency concrete.</td><td><a href="https://m3.material.io/components/sliders" target="_blank" rel="noopener">m3.material.io/components/sliders</a></td></tr>
+            <tr><td class="oh-num">6</td><td><strong>Dashboard</strong></td><td>Advisor view of all cars grouped by status.</td><td>See what is waiting at a glance.</td><td><a href="https://ui-patterns.com/patterns/Dashboard" target="_blank" rel="noopener">ui-patterns.com/patterns/Dashboard</a></td></tr>
+            <tr><td class="oh-num">7</td><td><strong>Navigation Tabs</strong></td><td>Bottom tab bar (My car / Inspection / Help) and a “Main page” button on every customer screen.</td><td>One consistent way to move between sections and get home.</td><td><a href="https://ui-patterns.com/patterns/NavigationTabs" target="_blank" rel="noopener">ui-patterns.com/patterns/NavigationTabs</a></td></tr>
+            <tr><td class="oh-num">8</td><td><strong>Chat</strong></td><td>Questions and technician replies for one repair in a single conversation, as text or voice with a transcript.</td><td>Ask without a phone call.</td><td><a href="https://ui-patterns.com/patterns/direct-messaging" target="_blank" rel="noopener">ui-patterns.com/patterns/direct-messaging</a></td></tr>
+            <tr><td class="oh-num">9</td><td><strong>“Locate on Model” (team pattern)</strong></td><td>Numbered markers on a vehicle model, each tied to one finding card; changing the view or zoom keeps the selected finding, and a findings list offers the same content without the model.</td><td>Shows which part and side of the car is affected.</td><td><span class="oh-small">Defined by the team; no external reference</span></td></tr>
+            <tr><td class="oh-num">10</td><td><strong>“Camera Switch” (team pattern)</strong></td><td>A row of camera angles above the live video; the selected angle is highlighted and the repair status stays visible.</td><td>See the part being worked on without losing track of progress.</td><td><span class="oh-small">Defined by the team; no external reference</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <h3 class="g-sub">Navigation · customer phone</h3>
       <div class="bench">
         <div class="phone-mini">
