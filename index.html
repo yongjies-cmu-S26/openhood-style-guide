@@ -967,7 +967,7 @@ html { scroll-behavior: smooth; }
     <!-- PATTERNS -->
     <section class="g-sec" id="patterns" data-title="Design patterns">
       <div class="g-sec-h"><span class="no">11</span><h2>Design patterns</h2></div>
-      <p class="g-lede">Reusable pieces built from the elements above: navigation, status, cards, conversation and feedback.</p>
+      <p class="g-lede">The patterns OpenHood uses, each with a live sample built from the elements above.</p>
 
       <h3 class="g-sub">Pattern catalog</h3>
       <p class="g-lede">Design patterns are exemplary, generalizable solutions to specific types of design problems. These are the patterns OpenHood uses; the samples below show how they look.</p>
@@ -1205,106 +1205,8 @@ html { scroll-behavior: smooth; }
 
       <details class="code" data-css="patterns"><summary>CSS · Pattern samples</summary></details>
 
-      <p class="g-lede" style="margin-top:40px">The sections below show the shared building blocks these patterns are made from.</p>
-
-      <h3 class="g-sub">Navigation · customer phone</h3>
-      <div class="bench">
-        <div class="phone-mini">
-          <div class="oh-topbar"><a class="oh-logo" href="#patterns"><span class="oh-logo__mark"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span><span class="oh-logo__word">OpenHood</span></a><span class="oh-topbar__end"><span class="oh-tag oh-tag--navy" style="box-shadow:inset 0 0 0 1px var(--oh-navy-line)">RO-1048</span></span></div>
-          <div class="body">
-            <a class="oh-back" href="#patterns"><svg class="oh-icon oh-icon--16"><use href="#i-chevron-left"/></svg>Main page</a>
-            <div><div class="oh-label">Your visit</div><h4 class="oh-h1" style="margin-top:6px">Hi, Priya.</h4></div>
-            <div class="oh-panel oh-stack" style="gap:10px">
-              <div style="display:flex;justify-content:space-between"><span class="oh-h3">Waiting for your review</span><span class="oh-caption">3 of 5</span></div>
-              <ol class="oh-stages"><li class="is-done">Check-in</li><li class="is-done">Inspect</li><li aria-current="step">Your review</li><li>Repair</li><li>Pickup</li></ol>
-            </div>
-          </div>
-          <nav class="oh-tabbar" aria-label="Customer"><a href="#patterns" aria-current="page"><svg class="oh-icon"><use href="#i-home"/></svg>My car</a><a href="#patterns"><svg class="oh-icon"><use href="#i-car"/></svg>Inspection</a><a href="#patterns"><svg class="oh-icon"><use href="#i-help"/></svg>Help</a></nav>
-        </div>
-        <div class="rules" style="flex:1 1 300px;margin:0;align-content:start">
-          <div class="info"><b>Top bar</b>Logo on the left and the RO tag on the right. Always navy with a 4 px blue line. It never scrolls away on the advisor desk.</div>
-          <div class="info"><b>Tab bar</b>Three tabs at most: My car, Inspection, Help. The active tab gets white text and a 3 px blue bar.</div>
-          <div class="info"><b>Back link</b>A small blue link at the top left that names where it goes ("‹ Main page"). It replaces the full-width back button from the draft.</div>
-          <div class="info"><b>Visit stages</b>Five stages. Done stages are teal, the current stage is blue, and later stages are gray.</div>
-        </div>
-      </div>
-
-      <h3 class="g-sub">Navigation · advisor desk</h3>
-      <div class="bench col" style="padding:0;overflow:hidden;background:#fff">
-        <div class="oh-topbar">
-          <a class="oh-logo" href="#patterns"><span class="oh-logo__mark"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span><span class="oh-logo__word">OpenHood</span></a>
-          <span class="oh-topbar__section">Service desk</span>
-          <span class="oh-topbar__end">
-            <span style="position:relative;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--oh-navy-line);border-radius:6px;color:#fff"><svg class="oh-icon"><use href="#i-bell"/></svg><span class="oh-count" style="position:absolute;top:-7px;right:-7px">3</span></span>
-            <span style="display:inline-flex;align-items:center;gap:8px;color:#fff;font:500 13.5px/1 var(--oh-font)">Alex · Service advisor<svg class="oh-icon oh-icon--16" style="color:var(--oh-blue-on-navy)"><use href="#i-chevron-down"/></svg></span>
-          </span>
-        </div>
-        <div style="padding:14px 24px"><ol class="oh-crumbs"><li><a href="#patterns">Service desk</a></li><li><a href="#patterns">RO-1048</a></li><li aria-current="page">Chat with Priya</li></ol></div>
-      </div>
-
-      <h3 class="g-sub">Status, tags &amp; counts</h3>
-      <div class="bench center">
-        <span class="oh-status oh-status--red">Needs attention</span>
-        <span class="oh-status oh-status--amber">Plan soon</span>
-        <span class="oh-status oh-status--ok">Completed</span>
-        <span class="oh-status oh-status--info">In repair</span>
-        <span class="oh-tag">Bay 02</span>
-        <span class="oh-tag oh-tag--navy">RO-1048</span>
-        <span class="oh-tag oh-tag--outline">Today</span>
-        <span class="oh-count">3</span>
-        <span class="oh-wait oh-wait--late"><svg class="oh-icon oh-icon--16"><use href="#i-clock"/></svg>Waiting 42 min</span>
-      </div>
       <details class="code" data-css="status"><summary>CSS · Status, tags &amp; counts</summary></details>
-
-      <h3 class="g-sub">Cards</h3>
-      <div class="bench" style="align-items:flex-start">
-        <div class="oh-stack" style="flex:1 1 300px;max-width:360px">
-          <a class="oh-hero" href="#patterns"><span class="oh-label">Multi-point inspection</span><span class="oh-h2" style="display:flex;align-items:center;gap:8px">Inspect damage in 3D<svg class="oh-icon" style="color:var(--oh-blue-on-navy)"><use href="#i-arrow-up-right"/></svg></span><span class="oh-cluster"><span class="oh-status oh-status--red">1 needs attention</span><span class="oh-status oh-status--amber">1 plan soon</span></span></a>
-          <div class="oh-list">
-            <a class="oh-list__row" href="#patterns"><svg class="oh-icon"><use href="#i-chat"/></svg><span><span class="oh-list__title">Ask your technician</span><span class="oh-list__sub">Plain-language answers by text or voice.</span></span><svg class="oh-icon oh-icon--16"><use href="#i-chevron-right"/></svg></a>
-            <a class="oh-list__row" href="#patterns"><svg class="oh-icon"><use href="#i-video"/></svg><span><span class="oh-list__title">Watch the bay live</span><span class="oh-list__sub">Switch camera angles during repair.</span></span><svg class="oh-icon oh-icon--16"><use href="#i-chevron-right"/></svg></a>
-          </div>
-        </div>
-        <article class="oh-finding" style="flex:1 1 280px;max-width:340px">
-          <div style="display:flex;justify-content:space-between;align-items:start;gap:10px"><h4 class="oh-h2">Front brake pads</h4><span class="oh-caption">Front left</span></div>
-          <span class="oh-status oh-status--red" style="justify-self:start">Needs attention</span>
-          <p class="oh-small" style="margin:0;color:var(--oh-ink)">Measured 3 mm. Minimum safe thickness is 4 mm.</p>
-          <div class="oh-lines"><div><span>Parts</span><span>$140.00</span></div><div><span>Labor · 1.0 hr</span><span>$100.00</span></div><div><span>Tax</span><span>$20.00</span></div></div>
-          <div class="oh-total"><span class="oh-h3">Total</span><span class="oh-price">$260.00</span></div>
-        </article>
-        <article class="oh-wo" aria-current="true" style="flex:1 1 260px;max-width:300px">
-          <div class="oh-wo__head"><span>RO-1048</span><span class="oh-tag">Bay 02</span></div>
-          <div class="oh-wo__body">
-            <div><span class="oh-h3" style="display:block;font-size:18px">Priya Shah</span><span class="oh-small">2018 Honda Civic</span></div>
-            <div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Front brake pads</span><span class="oh-data">$260</span><span class="oh-status oh-status--red" style="justify-self:start">Needs attention</span></div>
-            <div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Rear tire tread</span><span class="oh-data">$235</span><span class="oh-status oh-status--amber" style="justify-self:start">Plan soon</span></div>
-          </div>
-          <div class="oh-wo__foot"><span class="oh-wait oh-wait--late"><svg class="oh-icon oh-icon--16"><use href="#i-clock"/></svg>42 min</span><button class="oh-btn oh-btn--primary oh-btn--sm" type="button">Send update</button></div>
-        </article>
-      </div>
-      <div class="rules">
-        <div class="info"><b>Which card</b><ul><li><strong>Hero</strong>: the single most important next step on a screen. One per screen.</li><li><strong>List</strong>: grouped navigation rows in one panel, not separate cards.</li><li><strong>Finding</strong>: one inspection item; the left edge shows its status.</li><li><strong>Work order</strong>: one visit on the advisor board.</li></ul></div>
-      </div>
       <details class="code" data-css="cards"><summary>CSS · Cards</summary></details>
-
-      <h3 class="g-sub">Conversation &amp; feedback</h3>
-      <div class="bench" style="align-items:flex-start">
-        <div class="oh-stack" style="flex:1 1 320px;max-width:400px">
-          <div class="oh-bubble oh-bubble--me"><span class="oh-bubble__who">You · 11:28</span>Hi Miguel, I have a question about the front pads.</div>
-          <div class="oh-bubble oh-bubble--them"><span class="oh-bubble__who">Miguel · Technician · 11:31</span>The front pads are worn thin. Replacing both helps restore even braking.</div>
-          <div class="oh-cluster"><button class="oh-chip" type="button">Why both pads?</button><button class="oh-chip" type="button">Can it wait?</button><button class="oh-chip" type="button">What does it cost?</button></div>
-        </div>
-        <div class="oh-stack" style="flex:1 1 320px;max-width:400px">
-          <div class="oh-toast" role="status"><span class="oh-toast__icon"><svg class="oh-icon"><use href="#i-check"/></svg></span><div style="flex:1"><b style="display:block;font-size:14.5px;font-weight:600">Priya approved front brakes · $260</b><span class="oh-toast__meta">Just now · customer update needed</span></div></div>
-          <div class="oh-notice oh-notice--info"><svg class="oh-icon"><use href="#i-info"/></svg><div><b style="font-weight:600">3D model unavailable</b><div class="oh-small">You can still review every finding and photo in the list view.</div></div></div>
-          <div class="oh-notice oh-notice--warn"><svg class="oh-icon"><use href="#i-clock"/></svg><div><b style="font-weight:600">Replies may be slower</b><div class="oh-small">Miguel is working on your car. Expect an answer in about 15 minutes.</div></div></div>
-          <div class="oh-notice oh-notice--error"><svg class="oh-icon"><use href="#i-alert"/></svg><div><b style="font-weight:600">Message not sent</b><div class="oh-small">Check your connection, then tap Send again.</div></div></div>
-        </div>
-      </div>
-      <div class="rules">
-        <div><b>Do</b><ul><li>Use toasts to confirm something that already happened; they disappear after 6 seconds.</li><li>Leave notices on the page until the problem is fixed.</li></ul></div>
-        <div class="dont"><b>Don't</b><ul><li>Put an action that can't be redone only in a toast.</li><li>Show more than one toast at a time.</li></ul></div>
-      </div>
       <details class="code" data-css="feedback"><summary>CSS · Conversation &amp; feedback</summary></details>
       <details class="code" data-css="nav"><summary>CSS · Navigation</summary></details>
     </section>
