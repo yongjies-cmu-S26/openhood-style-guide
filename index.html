@@ -30,12 +30,15 @@
   --oh-teal: #136f63;
   --oh-teal-dark: #0e554c;
   --oh-teal-tint: #e1f0ed;
+  --oh-muted-on-teal: #cfe9e4;
+  --oh-text-on-teal: #e6f4f1;
   /* Status only */
   --oh-red: #d00000;    --oh-red-tint: #fde8e8;
   --oh-amber: #ffba08;  --oh-amber-text: #7a5a00; --oh-amber-tint: #fff3d1;
   /* Neutrals (navy-tinted) */
   --oh-canvas: #eef3f6;
   --oh-paper: #ffffff;
+  --oh-surface-subtle: #f6f9fb;
   --oh-ink: #032b43;
   --oh-muted: #4f6575;
   --oh-muted-on-navy: #8aa0b0;
@@ -47,9 +50,13 @@
   /* Spacing (4 px base) */
   --oh-space-1: 4px;  --oh-space-2: 8px;  --oh-space-3: 12px; --oh-space-4: 16px;
   --oh-space-5: 24px; --oh-space-6: 32px; --oh-space-7: 48px; --oh-space-8: 64px;
+  --oh-target-min: 44px;
   /* Shape & depth */
   --oh-radius-sm: 3px;
   --oh-radius: 6px;
+  --oh-scrim: rgba(3, 43, 67, .6);
+  --oh-focus-tint: rgba(63, 136, 197, .3);
+  --oh-selection-tint: rgba(63, 136, 197, .35);
   --oh-shadow-pop: 0 12px 30px -10px rgba(3, 43, 67, .45);
   --oh-focus: 0 0 0 2px var(--oh-paper), 0 0 0 5px var(--oh-blue);
 }
@@ -112,26 +119,26 @@
 /* @section buttons */
 .oh-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 48px; padding: 2px 18px 0;
+  min-block-size: 48px; min-inline-size: var(--oh-target-min); padding: 2px 18px 0;
   border: 1px solid transparent; border-radius: var(--oh-radius);
   font: 600 15px/1 var(--oh-font);
   text-decoration: none; cursor: pointer;
   transition: transform .1s ease, background-color .1s ease, border-color .1s ease;
 }
 .oh-btn svg { width: 18px; height: 18px; margin-top: -2px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.oh-btn:active:not(:disabled) { transform: translateY(1px); }
+.oh-btn:active:not(:disabled, [aria-disabled="true"]) { transform: translateY(1px); }
 .oh-btn--primary   { background: var(--oh-teal); color: var(--oh-paper); box-shadow: inset 0 -3px 0 var(--oh-teal-dark); }
-.oh-btn--primary:hover:not(:disabled) { background: var(--oh-teal-dark); }
+.oh-btn--primary:hover:not(:disabled, [aria-disabled="true"]) { background: var(--oh-teal-dark); }
 .oh-btn--dark      { background: var(--oh-navy); color: var(--oh-paper); }
-.oh-btn--dark:hover:not(:disabled) { background: var(--oh-navy-2); }
+.oh-btn--dark:hover:not(:disabled, [aria-disabled="true"]) { background: var(--oh-navy-2); }
 .oh-btn--secondary { background: var(--oh-paper); color: var(--oh-ink); border-color: var(--oh-line-strong); }
-.oh-btn--secondary:hover:not(:disabled) { background: var(--oh-blue-tint); border-color: var(--oh-blue); }
+.oh-btn--secondary:hover:not(:disabled, [aria-disabled="true"]) { background: var(--oh-blue-tint); border-color: var(--oh-blue); }
 .oh-btn--danger    { background: var(--oh-red); color: var(--oh-paper); }
-.oh-btn--danger:hover:not(:disabled) { filter: brightness(.9); }
-.oh-btn--text      { background: none; color: var(--oh-blue-text); min-height: 34px; padding: 2px 4px 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
-.oh-btn--sm    { min-height: 34px; padding: 2px 12px 0; font-size: 13.5px; }
+.oh-btn--danger:hover:not(:disabled, [aria-disabled="true"]) { filter: brightness(.9); }
+.oh-btn--text      { background: none; color: var(--oh-blue-text); min-block-size: var(--oh-target-min); padding: 2px 4px 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.oh-btn--sm    { min-block-size: var(--oh-target-min); padding: 2px 12px 0; font-size: 13.5px; }
 .oh-btn--block { width: 100%; }
-.oh-btn--icon  { width: 44px; min-height: 44px; padding: 0; }
+.oh-btn--icon  { inline-size: var(--oh-target-min); min-block-size: var(--oh-target-min); padding: 0; }
 .oh-btn--icon svg { margin-top: 0; }
 .oh-btn:disabled, .oh-btn[aria-disabled="true"] {
   background: var(--oh-canvas); color: var(--oh-line-strong); border-color: var(--oh-line);
@@ -183,11 +190,11 @@
   border: 0; border-top: 5px solid var(--oh-blue); border-radius: var(--oh-radius);
   box-shadow: var(--oh-shadow-pop);
 }
-.oh-dialog::backdrop { background: rgba(3, 43, 67, .6); }
+.oh-dialog::backdrop { background: var(--oh-scrim); }
 .oh-dialog__head { display: flex; align-items: start; justify-content: space-between; gap: 12px; padding: 18px 20px 0; }
 .oh-dialog__body { padding: 12px 20px 4px; display: grid; gap: 12px; }
 .oh-dialog__foot { display: grid; gap: 8px; padding: 16px 20px 20px; }
-.oh-dialog__close { background: none; border: 0; padding: 4px; color: var(--oh-muted); cursor: pointer; border-radius: var(--oh-radius-sm); }
+.oh-dialog__close { display: inline-grid; place-items: center; min-inline-size: var(--oh-target-min); min-block-size: var(--oh-target-min); background: none; border: 0; padding: 0; color: var(--oh-muted); cursor: pointer; border-radius: var(--oh-radius-sm); }
 .oh-dialog--danger { border-top-color: var(--oh-red); }
 .oh-sheet {                 /* mobile bottom sheet */
   position: fixed; inset: auto 0 0 0; max-height: 85dvh; overflow: auto;
@@ -240,7 +247,7 @@
 .oh-textarea { padding: 10px 12px; min-height: 96px; resize: vertical; }
 .oh-select { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f88c5' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 16px; }
 .oh-input::placeholder, .oh-textarea::placeholder { color: var(--oh-muted); }
-.oh-input:focus, .oh-select:focus, .oh-textarea:focus { outline: none; border-color: var(--oh-blue); box-shadow: 0 0 0 3px rgba(63, 136, 197, .3); }
+.oh-input:focus, .oh-select:focus, .oh-textarea:focus { outline: none; border-color: var(--oh-blue); box-shadow: 0 0 0 3px var(--oh-focus-tint); }
 .oh-input[aria-invalid="true"] { border-color: var(--oh-red); box-shadow: inset 3px 0 0 var(--oh-red); }
 .oh-input:disabled { background: var(--oh-canvas); color: var(--oh-muted); cursor: not-allowed; }
 .oh-search { position: relative; }
@@ -268,10 +275,10 @@
 .oh-switch input:focus-visible { box-shadow: var(--oh-focus); }
 .oh-timing { display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
 .oh-timing::before { content: ""; position: absolute; left: 16.6%; right: 16.6%; top: 15px; height: 4px; background: var(--oh-line); border-radius: 2px; }
-.oh-timing button { position: relative; display: grid; justify-items: center; gap: 8px; padding: 0; border: 0; background: none; font: 500 13px/1 var(--oh-font); color: var(--oh-muted); cursor: pointer; }
+.oh-timing button { position: relative; display: grid; justify-items: center; gap: 8px; min-inline-size: var(--oh-target-min); min-block-size: var(--oh-target-min); padding: 0; border: 0; background: none; font: 500 13px/1 var(--oh-font); color: var(--oh-muted); cursor: pointer; }
 .oh-timing button::before { content: ""; width: 34px; height: 34px; border-radius: 50%; background: var(--oh-paper); border: 2px solid var(--oh-line-strong); }
-.oh-timing button[aria-pressed="true"] { color: var(--oh-ink); font-weight: 600; }
-.oh-timing button[aria-pressed="true"]::before { background: var(--c); border-color: var(--c); box-shadow: inset 0 0 0 5px var(--oh-paper); }
+.oh-timing button:is([aria-pressed="true"], [aria-checked="true"]) { color: var(--oh-ink); font-weight: 600; }
+.oh-timing button:is([aria-pressed="true"], [aria-checked="true"])::before { background: var(--c); border-color: var(--c); box-shadow: inset 0 0 0 5px var(--oh-paper); }
 
 /* @section tables */
 .oh-table-wrap { overflow-x: auto; border: 1px solid var(--oh-line); border-radius: var(--oh-radius); background: var(--oh-paper); }
@@ -284,7 +291,7 @@
 }
 .oh-table td { padding: 11px 14px 9px; border-bottom: 1px solid var(--oh-line); vertical-align: middle; }
 .oh-table .oh-num { text-align: right; font-family: var(--oh-font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.oh-table tbody tr:hover { background: #f6f9fb; }
+.oh-table tbody tr:hover { background: var(--oh-surface-subtle); }
 .oh-table tbody tr[aria-selected="true"] { background: var(--oh-blue-tint); box-shadow: inset 4px 0 0 var(--oh-blue); }
 .oh-table tfoot td { border-bottom: 0; border-top: 1px dashed var(--oh-line-strong); font-weight: 600; }
 .oh-table tfoot .oh-num { font-size: 18px; }
@@ -304,14 +311,14 @@
   background: var(--oh-navy); padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .oh-tabbar a {
-  position: relative; display: grid; justify-items: center; gap: 4px; padding: 10px 0;
+  position: relative; display: grid; justify-items: center; gap: 4px; min-inline-size: var(--oh-target-min); min-block-size: var(--oh-target-min); padding: 10px 0;
   font: 500 12px/1 var(--oh-font); color: var(--oh-muted-on-navy); text-decoration: none;
 }
 .oh-tabbar a[aria-current="page"] { color: var(--oh-paper); }
 .oh-tabbar a[aria-current="page"] .oh-icon { color: var(--oh-blue-on-navy); }
 .oh-tabbar a[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; border-radius: 0 0 2px 2px; background: var(--oh-blue); }
 .oh-back {
-  display: inline-flex; align-items: center; gap: 4px; padding: 6px 0;
+  display: inline-flex; align-items: center; gap: 4px; min-inline-size: var(--oh-target-min); min-block-size: var(--oh-target-min); padding: 6px 0;
   font: 500 14px/1 var(--oh-font); color: var(--oh-blue-text); text-decoration: none;
 }
 .oh-back:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -357,8 +364,8 @@
 .oh-lines > div { display: flex; justify-content: space-between; gap: 12px; }
 .oh-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; border-top: 1px dashed var(--oh-line-strong); }
 .oh-wo { background: var(--oh-paper); border: 1px solid var(--oh-line); border-radius: var(--oh-radius); overflow: hidden; }
-.oh-wo[aria-current="true"] { border-color: var(--oh-blue); box-shadow: 0 0 0 2px rgba(63, 136, 197, .35); }
-.oh-wo__head { display: flex; justify-content: space-between; align-items: center; padding: 7px 12px 6px; background: #f6f9fb; border-bottom: 1px dashed var(--oh-line); font: 500 11.5px/1 var(--oh-font-mono); color: var(--oh-muted); }
+.oh-wo[aria-current="true"] { border-color: var(--oh-blue); box-shadow: 0 0 0 2px var(--oh-selection-tint); }
+.oh-wo__head { display: flex; justify-content: space-between; align-items: center; padding: 7px 12px 6px; background: var(--oh-surface-subtle); border-bottom: 1px dashed var(--oh-line); font: 500 11.5px/1 var(--oh-font-mono); color: var(--oh-muted); }
 .oh-wo__body { display: grid; gap: 10px; padding: 12px; }
 .oh-wo__foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--oh-line); }
 .oh-wait { display: inline-flex; align-items: center; gap: 5px; font: 400 12px/1 var(--oh-font-mono); color: var(--oh-muted); }
@@ -411,7 +418,7 @@
 /* 8 Chat: voice note with transcript */
 .oh-voice { display: flex; align-items: center; gap: 10px; min-width: 220px; padding: 8px; background: var(--oh-blue-tint); border-radius: var(--oh-radius); }
 .oh-bubble--me .oh-voice { background: var(--oh-navy-2); }
-.oh-voice__play { flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: var(--oh-blue); color: var(--oh-paper); display: grid; place-items: center; cursor: pointer; }
+.oh-voice__play { flex: none; inline-size: var(--oh-target-min); block-size: var(--oh-target-min); padding: 0; border: 0; border-radius: 50%; background: var(--oh-blue); color: var(--oh-paper); display: grid; place-items: center; cursor: pointer; }
 .oh-voice__play .oh-icon { width: 14px; height: 14px; }
 .oh-voice__wave { flex: 1; display: flex; align-items: center; gap: 2px; height: 24px; }
 .oh-voice__wave i { flex: 1; height: var(--h); border-radius: 1px; background: #b7cfe3; }
@@ -430,12 +437,12 @@
 .oh-car__line { fill: none; stroke: var(--oh-navy); stroke-width: 1.5; stroke-linecap: round; }
 .oh-car__tire { fill: var(--oh-navy); }
 .oh-car__rim { fill: var(--oh-paper); stroke: var(--oh-navy); stroke-width: 1.5; }
-.oh-marker { position: absolute; transform: translate(-50%, -50%); min-inline-size: 44px; min-block-size: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.oh-marker { position: absolute; transform: translate(-50%, -50%); min-inline-size: var(--oh-target-min); min-block-size: var(--oh-target-min); padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
 .oh-marker span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--oh-paper); background: var(--oh-navy); color: var(--oh-paper); font: 600 14px/1 var(--oh-font-mono); display: grid; place-items: center; box-shadow: 0 0 0 3px var(--edge, var(--oh-red)); }
 .oh-marker--amber { --edge: var(--oh-amber); }
 .oh-marker.is-far span { background: var(--oh-paper); color: var(--oh-navy); border-color: var(--oh-navy); border-style: dashed; }
 .oh-marker[aria-pressed="true"] span { outline: 3px solid var(--oh-blue); outline-offset: 3px; }
-.oh-finding[aria-current="true"] { border-color: var(--oh-blue); box-shadow: 0 0 0 2px rgba(63, 136, 197, .35); }
+.oh-finding[aria-current="true"] { border-color: var(--oh-blue); box-shadow: 0 0 0 2px var(--oh-selection-tint); }
 /* 10 Camera switch: live feed frame */
 .oh-feed { position: relative; aspect-ratio: 16 / 10; border-radius: var(--oh-radius); background: var(--oh-navy); overflow: hidden; }
 .oh-feed .oh-car__stage { position: absolute; inset: 14% 8% 4%; transition: transform .25s ease; transform-origin: 27% 75%; }
@@ -549,11 +556,11 @@ pre .c { color: var(--g-code-com); } pre .p { color: var(--g-code-key); }
 .phone-mini { width: 340px; max-width: 100%; background: var(--oh-canvas); border: 8px solid var(--oh-navy); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
 .phone-mini .body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
 .inline-dialog { position: static; display: block; }
-.scrim-demo { background: rgba(3, 43, 67, .6); padding: 28px 16px; border-radius: 8px; display: grid; place-items: center; flex: 1 1 360px; }
-.sheet-demo { position: relative; flex: 1 1 300px; max-width: 360px; height: 360px; background: rgba(3, 43, 67, .6); border-radius: 22px; overflow: hidden; border: 8px solid var(--oh-navy); }
+.scrim-demo { background: var(--oh-scrim); padding: 28px 16px; border-radius: 8px; display: grid; place-items: center; flex: 1 1 360px; }
+.sheet-demo { position: relative; flex: 1 1 300px; max-width: 360px; height: 360px; background: var(--oh-scrim); border-radius: 22px; overflow: hidden; border: 8px solid var(--oh-navy); }
 .sheet-demo .oh-sheet { position: absolute; }
-.confirm-demo { flex: 1 1 300px; max-width: 360px; background: var(--oh-teal); color: #fff; border-radius: 8px; padding: 20px; display: grid; gap: 8px; }
-.confirm-demo .oh-label { color: #cfe9e4; }
+.confirm-demo { flex: 1 1 300px; max-width: 360px; background: var(--oh-teal); color: var(--oh-paper); border-radius: 8px; padding: 20px; display: grid; gap: 8px; }
+.confirm-demo .oh-label { color: var(--oh-muted-on-teal); }
 .kbd-note { font: 400 12.5px/1.4 var(--oh-font-mono); color: var(--g-muted); margin-top: 8px; }
 footer.g-foot { margin-top: 64px; padding-top: 18px; border-top: 2px solid var(--g-ink); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font: 400 12px/1.4 var(--oh-font-mono); color: var(--g-muted); }
 
@@ -684,12 +691,12 @@ html { scroll-behavior: smooth; }
         <div class="typerow"><code>.oh-small</code><span class="oh-small">Approving authorizes the work. You pay at pickup.</span><span class="spec">Overpass 400 · 13/19.5 · muted</span></div>
         <div class="typerow"><code>.oh-label</code><span class="oh-label">Your visit · RO-1048</span><span class="spec">Overpass Mono 500 · 12 · blue</span></div>
         <div class="typerow"><code>.oh-data</code><span class="oh-data">VIN 1HGCV1F3XJA000000 · 11:30 AM</span><span class="spec">Overpass Mono 400 · 14 · tabular</span></div>
-        <div class="typerow"><code>.oh-price</code><span class="oh-price">$260.00</span><span class="spec">Overpass Mono 600 · 22 · tabular</span></div>
+        <div class="typerow"><code>.oh-price</code><span class="oh-price">$260.00</span><span class="spec">Overpass Mono 600 · 22 · tabular · always two decimal places</span></div>
         <div class="typerow"><code>.oh-caption</code><span class="oh-caption">Sample estimate · no work is authorized in this demo</span><span class="spec">Overpass Mono 400 · 11.5/16</span></div>
       </div>
       <h3 class="g-sub">Where .oh-display is used</h3>
       <div class="bench">
-        <div class="confirm-demo"><span class="oh-label">Screen 15 · Confirmation</span><span class="oh-display" style="font-size:40px">Repair approved</span><span class="oh-small" style="color:#e6f4f1">Miguel starts in Bay 02 at 11:45 AM.</span></div>
+        <div class="confirm-demo"><span class="oh-label">Screen 15 · Confirmation</span><span class="oh-display" style="font-size:40px">Repair approved</span><span class="oh-small" style="color:var(--oh-text-on-teal)">Miguel starts in Bay 02 at 11:45 AM.</span></div>
         <div class="confirm-demo" style="background:var(--oh-navy)"><span class="oh-label" style="color:var(--oh-blue-on-navy)">Pickup counter</span><span class="oh-display" style="font-size:56px">Bay 02</span><span class="oh-small" style="color:var(--oh-muted-on-navy)">Show this to the advisor.</span></div>
       </div>
       <div class="rules">
@@ -734,7 +741,7 @@ html { scroll-behavior: smooth; }
       </div>
       <div class="rules">
         <div class="info"><b>Breakpoints</b><ul><li><strong>&lt; 600 px</strong>: phone, 1 lane</li><li><strong>600–1023 px</strong>: tablet, 2 lanes</li><li><strong>≥ 1024 px</strong>: desktop, 4 lanes</li></ul></div>
-        <div><b>Do</b><ul><li>Space siblings with <code>gap</code>, not margins.</li><li>Use 14 px between blocks on mobile, 16–24 px on desktop.</li><li>Keep touch targets at least 44 × 44 px.</li></ul></div>
+        <div><b>Do</b><ul><li>Space siblings with <code>gap</code>, not margins.</li><li>Use 14 px between blocks on mobile, 16–24 px on desktop.</li><li>Keep interactive targets at least 44 × 44 CSS px, including compact buttons and icon-only controls.</li></ul></div>
       </div>
       <details class="code" data-css="layout"><summary>CSS · Layout</summary></details>
       <details class="code" data-css="base"><summary>CSS · Base</summary></details>
@@ -746,7 +753,7 @@ html { scroll-behavior: smooth; }
       <p class="g-lede">Buttons are Overpass Semibold in sentence case. The teal primary button has a darker bottom edge so it reads as something to press.</p>
       <h3 class="g-sub">Variants</h3>
       <div class="bench center">
-        <button class="oh-btn oh-btn--primary" type="button">Approve repair · $260</button>
+        <button class="oh-btn oh-btn--primary" type="button">Approve repair · $260.00</button>
         <button class="oh-btn oh-btn--dark" type="button">Send update</button>
         <button class="oh-btn oh-btn--secondary" type="button">Decline this repair</button>
         <button class="oh-btn oh-btn--danger" type="button">Cancel visit</button>
@@ -754,7 +761,7 @@ html { scroll-behavior: smooth; }
       </div>
       <h3 class="g-sub">Sizes &amp; states</h3>
       <div class="bench center">
-        <button class="oh-btn oh-btn--primary oh-btn--sm" type="button">Small · 34</button>
+        <button class="oh-btn oh-btn--primary oh-btn--sm" type="button">Small · 44</button>
         <button class="oh-btn oh-btn--secondary oh-btn--sm" type="button"><svg viewBox="0 0 24 24" style="color:var(--oh-blue)"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge evidence</button>
         <button class="oh-btn oh-btn--primary oh-btn--icon" type="button" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
         <button class="oh-btn oh-btn--secondary oh-btn--icon" type="button" aria-label="Record voice"><svg viewBox="0 0 24 24" style="color:var(--oh-blue)"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -762,7 +769,7 @@ html { scroll-behavior: smooth; }
         <button class="oh-btn oh-btn--primary" type="button" style="box-shadow:var(--oh-focus)">Focus ring</button>
       </div>
       <div class="rules">
-        <div><b>Do</b><ul><li>One teal button per screen or dialog.</li><li>Use a verb and object, and add the price when money is involved: "Approve repair · $260".</li><li>Stack full-width buttons on phones, primary on top.</li></ul></div>
+        <div><b>Do</b><ul><li>One teal button per screen or dialog.</li><li>Use a verb and object, and include the price when money is involved, such as “Approve repair · $260.00”.</li><li>Stack full-width buttons on phones, primary on top.</li><li>Use native <code>disabled</code> for unavailable buttons. If a button must stay focusable, use <code>aria-disabled="true"</code> and guard its activation in code.</li></ul></div>
         <div class="dont"><b>Don't</b><ul><li>Use red for "Decline"; declining is a normal choice, so use secondary.</li><li>Make a button plain blue; blue is for wayfinding, teal is for action.</li><li>Write vague labels like "OK" or "Submit".</li></ul></div>
       </div>
       <details class="code" data-css="buttons"><summary>CSS · Buttons</summary></details>
@@ -800,7 +807,7 @@ html { scroll-behavior: smooth; }
               <div class="oh-lines"><div><span>Parts</span><span>$140.00</span></div><div><span>Labor · 1.0 hr</span><span>$100.00</span></div><div><span>Tax</span><span>$20.00</span></div></div>
               <div class="oh-total"><span class="oh-h3">Total</span><span class="oh-price">$260.00</span></div>
             </div>
-            <div class="oh-dialog__foot"><button class="oh-btn oh-btn--primary oh-btn--block" type="button">Approve · $260</button><button class="oh-btn oh-btn--secondary oh-btn--block" type="button">Go back</button></div>
+            <div class="oh-dialog__foot"><button class="oh-btn oh-btn--primary oh-btn--block" type="button">Approve · $260.00</button><button class="oh-btn oh-btn--secondary oh-btn--block" type="button">Go back</button></div>
           </div>
         </div>
         <div class="scrim-demo" style="flex-basis:300px">
@@ -816,7 +823,7 @@ html { scroll-behavior: smooth; }
               <div class="oh-label">Ready to decide</div>
               <h4 class="oh-h2">Approve rear tire?</h4>
               <p class="oh-small" style="margin:0">Plan soon · $235.00 · about 45 min in Bay 02.</p>
-              <button class="oh-btn oh-btn--primary oh-btn--block" type="button">Approve · $235</button>
+              <button class="oh-btn oh-btn--primary oh-btn--block" type="button">Approve · $235.00</button>
               <button class="oh-btn oh-btn--secondary oh-btn--block" type="button">Not now</button>
             </div>
           </div>
@@ -830,7 +837,7 @@ html { scroll-behavior: smooth; }
         <form method="dialog">
           <div class="oh-dialog__head"><div><div class="oh-label">RO-1048 · Item 1 of 2</div><h4 class="oh-h2" id="dlg-live" style="margin-top:6px">Approve front brake repair?</h4></div><button class="oh-dialog__close" value="close" aria-label="Close"><svg class="oh-icon"><use href="#i-x"/></svg></button></div>
           <div class="oh-dialog__body"><div class="oh-total" style="border:0;padding:0"><span class="oh-small">Total incl. tax</span><span class="oh-price">$260.00</span></div></div>
-          <div class="oh-dialog__foot"><button class="oh-btn oh-btn--primary oh-btn--block" value="ok">Approve · $260</button><button class="oh-btn oh-btn--secondary oh-btn--block" value="cancel">Go back</button></div>
+          <div class="oh-dialog__foot"><button class="oh-btn oh-btn--primary oh-btn--block" value="ok">Approve · $260.00</button><button class="oh-btn oh-btn--secondary oh-btn--block" value="cancel">Go back</button></div>
         </form>
       </dialog>
       <div class="rules">
@@ -900,16 +907,16 @@ html { scroll-behavior: smooth; }
           <label class="oh-check"><input type="checkbox" id="f-c1" checked>Text me when the car is ready</label>
           <label class="oh-check"><input type="checkbox" id="f-c2">Save this card for future visits</label>
           <label class="oh-check"><input type="radio" name="pick" id="f-r1" checked>I'll pick up at the shop</label>
-          <label class="oh-check"><input type="radio" name="pick" id="f-r2">Drop it at my home (+$25)</label>
+          <label class="oh-check"><input type="radio" name="pick" id="f-r2">Drop it at my home (+$25.00)</label>
           <label class="oh-switch"><input type="checkbox" role="switch" id="f-s1" checked>Live bay camera</label>
           <div class="oh-panel oh-stack" style="margin-top:6px">
             <span class="oh-h3">Can this repair wait?</span>
-            <div class="oh-timing" role="group" aria-label="Repair timing" id="timing">
-              <button type="button" aria-pressed="false" style="--c:var(--oh-teal)">Now</button>
-              <button type="button" aria-pressed="true" style="--c:var(--oh-amber)">3 months</button>
-              <button type="button" aria-pressed="false" style="--c:var(--oh-red)">6 months</button>
+            <div class="oh-timing" role="radiogroup" aria-label="Repair timing" id="timing">
+              <button type="button" role="radio" aria-checked="false" tabindex="-1" style="--c:var(--oh-teal)">Now</button>
+              <button type="button" role="radio" aria-checked="true" tabindex="0" style="--c:var(--oh-amber)">3 months</button>
+              <button type="button" role="radio" aria-checked="false" tabindex="-1" style="--c:var(--oh-red)">6 months</button>
             </div>
-            <span class="oh-caption" id="timing-out">3 months · risk rises · est. $235–$310</span>
+            <span class="oh-caption" id="timing-out" aria-live="polite">3 months · risk rises · est. $235.00–$310.00</span>
           </div>
         </div>
       </div>
@@ -950,15 +957,15 @@ html { scroll-behavior: smooth; }
         <table class="oh-table oh-table--compact">
           <thead><tr><th>RO</th><th>Customer</th><th>Vehicle</th><th>Bay</th><th>Status</th><th class="oh-num">Waiting</th><th class="oh-num">Estimate</th></tr></thead>
           <tbody>
-            <tr aria-selected="true"><td class="oh-num" style="text-align:left">1048</td><td>Priya Shah</td><td>2018 Honda Civic</td><td><span class="oh-tag">Bay 02</span></td><td><span class="oh-status oh-status--info">Needs update</span></td><td class="oh-num" style="color:var(--oh-red)">42 min</td><td class="oh-num">$495</td></tr>
-            <tr><td class="oh-num" style="text-align:left">1046</td><td>Elena Rodriguez</td><td>2019 Subaru Outback</td><td><span class="oh-tag">Bay 01</span></td><td><span class="oh-status oh-status--info">Awaiting approval</span></td><td class="oh-num" style="color:var(--oh-red)">1 h 12 min</td><td class="oh-num">$480</td></tr>
-            <tr><td class="oh-num" style="text-align:left">1043</td><td>James Wilson</td><td>2022 Ford Escape</td><td><span class="oh-tag">Bay 05</span></td><td><span class="oh-status oh-status--info">In repair</span></td><td class="oh-num">54 min</td><td class="oh-num">$405</td></tr>
-            <tr><td class="oh-num" style="text-align:left">1041</td><td>Noah Thompson</td><td>2016 Toyota Camry</td><td><span class="oh-tag">Bay 08</span></td><td><span class="oh-status oh-status--ok">Ready for pickup</span></td><td class="oh-num">16 min</td><td class="oh-num">$225</td></tr>
+            <tr aria-selected="true"><td class="oh-num" style="text-align:left">1048</td><td>Priya Shah</td><td>2018 Honda Civic</td><td><span class="oh-tag">Bay 02</span></td><td><span class="oh-status oh-status--info">Needs update</span></td><td class="oh-num" style="color:var(--oh-red)">42 min</td><td class="oh-num">$495.00</td></tr>
+            <tr><td class="oh-num" style="text-align:left">1046</td><td>Elena Rodriguez</td><td>2019 Subaru Outback</td><td><span class="oh-tag">Bay 01</span></td><td><span class="oh-status oh-status--info">Awaiting approval</span></td><td class="oh-num" style="color:var(--oh-red)">1 h 12 min</td><td class="oh-num">$480.00</td></tr>
+            <tr><td class="oh-num" style="text-align:left">1043</td><td>James Wilson</td><td>2022 Ford Escape</td><td><span class="oh-tag">Bay 05</span></td><td><span class="oh-status oh-status--info">In repair</span></td><td class="oh-num">54 min</td><td class="oh-num">$405.00</td></tr>
+            <tr><td class="oh-num" style="text-align:left">1041</td><td>Noah Thompson</td><td>2016 Toyota Camry</td><td><span class="oh-tag">Bay 08</span></td><td><span class="oh-status oh-status--ok">Ready for pickup</span></td><td class="oh-num">16 min</td><td class="oh-num">$225.00</td></tr>
           </tbody>
         </table>
       </div>
       <div class="rules">
-        <div><b>Do</b><ul><li>Wrap every table in <code>.oh-table-wrap</code> so it scrolls sideways on phones.</li><li>Mark the open row with <code>aria-selected="true"</code>.</li><li>Use the blue info status for workflow stages and red or amber only for repair findings.</li></ul></div>
+        <div><b>Do</b><ul><li>Wrap every table in <code>.oh-table-wrap</code> so it scrolls sideways on phones.</li><li>Show dollar amounts with two decimal places, including whole-dollar estimates.</li><li>Mark the open row with <code>aria-selected="true"</code>.</li><li>Use the blue info status for workflow stages and red or amber only for repair findings.</li></ul></div>
         <div class="dont"><b>Don't</b><ul><li>Use zebra stripes; the rules already guide the eye.</li><li>Center-align numbers.</li></ul></div>
       </div>
       <details class="code" data-css="tables"><summary>CSS · Tables</summary></details>
@@ -1006,7 +1013,7 @@ html { scroll-behavior: smooth; }
         <div class="oh-stack" style="flex:1 1 300px;max-width:420px">
           <div class="oh-label">In app · advisor desk</div>
           <div class="oh-topbar" style="border-radius:var(--oh-radius)"><span class="oh-topbar__section" style="border:0;padding:0">Service desk</span><span class="oh-topbar__end"><button class="oh-bell" type="button" aria-label="Notifications, 1 unread"><svg class="oh-icon"><use href="#i-bell"/></svg><span class="oh-count">1</span></button></span></div>
-          <div class="oh-toast" role="status"><span class="oh-toast__icon"><svg class="oh-icon"><use href="#i-check"/></svg></span><div style="flex:1"><b style="display:block;font-size:14.5px;font-weight:600">Priya approved front brakes · $260</b><span class="oh-toast__meta">Just now · RO-1048 moved to In repair</span></div></div>
+          <div class="oh-toast" role="status"><span class="oh-toast__icon"><svg class="oh-icon"><use href="#i-check"/></svg></span><div style="flex:1"><b style="display:block;font-size:14.5px;font-weight:600">Priya approved front brakes · $260.00</b><span class="oh-toast__meta">Just now · RO-1048 moved to In repair</span></div></div>
         </div>
       </div>
 
@@ -1062,15 +1069,15 @@ html { scroll-behavior: smooth; }
       <div class="bench">
         <div class="oh-panel oh-stack" style="flex:1 1 320px;max-width:400px">
           <div><div class="oh-label">Front brake pads · Miguel</div><span class="oh-h3">Can this repair wait?</span></div>
-          <div class="oh-timing" role="group" aria-label="Repair timing" id="p-timing">
-            <button type="button" aria-pressed="true" style="--c:var(--oh-teal)">Now</button>
-            <button type="button" aria-pressed="false" style="--c:var(--oh-amber)">3 months</button>
-            <button type="button" aria-pressed="false" style="--c:var(--oh-red)">6 months</button>
+          <div class="oh-timing" role="radiogroup" aria-label="Repair timing" id="p-timing">
+            <button type="button" role="radio" aria-checked="true" tabindex="0" style="--c:var(--oh-teal)">Now</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" style="--c:var(--oh-amber)">3 months</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" style="--c:var(--oh-red)">6 months</button>
           </div>
           <div class="oh-stack" style="gap:4px" aria-live="polite">
             <b id="p-timing-head">Lowest risk</b>
             <span class="oh-small" id="p-timing-risk">Replacing pads now protects the brake disc (rotor) from further wear.</span>
-            <span class="oh-data" id="p-timing-cost">Now · $260</span>
+            <span class="oh-data" id="p-timing-cost">Now · $260.00</span>
           </div>
           <span class="oh-caption">Illustrative risk · Timing varies with actual condition</span>
         </div>
@@ -1083,7 +1090,7 @@ html { scroll-behavior: smooth; }
             <div class="oh-lane__head"><span>Needs update</span><span class="oh-count">1</span></div>
             <article class="oh-wo">
               <div class="oh-wo__head"><span>RO-1051</span><span class="oh-tag">Bay 04</span></div>
-              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Marcus Lee</span><span class="oh-small">2020 Toyota RAV4</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Engine air filter</span><span class="oh-data">$65</span><span class="oh-status oh-status--amber" style="justify-self:start">Plan soon</span></div></div>
+              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Marcus Lee</span><span class="oh-small">2020 Toyota RAV4</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Engine air filter</span><span class="oh-data">$65.00</span><span class="oh-status oh-status--amber" style="justify-self:start">Plan soon</span></div></div>
               <div class="oh-wo__foot"><span class="oh-wait"><svg class="oh-icon oh-icon--16"><use href="#i-clock"/></svg>5 min</span><button class="oh-btn oh-btn--primary oh-btn--sm" type="button">Send update</button></div>
             </article>
           </div>
@@ -1091,11 +1098,11 @@ html { scroll-behavior: smooth; }
             <div class="oh-lane__head"><span>Waiting for approval</span><span class="oh-count">2</span></div>
             <article class="oh-wo">
               <div class="oh-wo__head"><span>RO-1043</span><span class="oh-tag">Bay 01</span></div>
-              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Dana Ortiz</span><span class="oh-small">2016 Ford F-150</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Front brake rotors</span><span class="oh-data">$480</span><span class="oh-status oh-status--red" style="justify-self:start">Needs attention</span></div></div>
+              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Dana Ortiz</span><span class="oh-small">2016 Ford F-150</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Front brake rotors</span><span class="oh-data">$480.00</span><span class="oh-status oh-status--red" style="justify-self:start">Needs attention</span></div></div>
               <div class="oh-wo__foot"><span class="oh-wait oh-wait--late"><svg class="oh-icon oh-icon--16"><use href="#i-clock"/></svg>42 min</span><span class="oh-caption">Sent 9:48</span></div>
             </article><article class="oh-wo">
               <div class="oh-wo__head"><span>RO-1048</span><span class="oh-tag">Bay 02</span></div>
-              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Priya Shah</span><span class="oh-small">2018 Honda Civic</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Front brake pads</span><span class="oh-data">$260</span><span class="oh-status oh-status--red" style="justify-self:start">Needs attention</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Rear tire tread</span><span class="oh-data">$235</span><span class="oh-status oh-status--amber" style="justify-self:start">Plan soon</span></div></div>
+              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Priya Shah</span><span class="oh-small">2018 Honda Civic</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Front brake pads</span><span class="oh-data">$260.00</span><span class="oh-status oh-status--red" style="justify-self:start">Needs attention</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Rear tire tread</span><span class="oh-data">$235.00</span><span class="oh-status oh-status--amber" style="justify-self:start">Plan soon</span></div></div>
               <div class="oh-wo__foot"><span class="oh-wait"><svg class="oh-icon oh-icon--16"><use href="#i-clock"/></svg>12 min</span><span class="oh-caption">Sent 10:18</span></div>
             </article>
           </div>
@@ -1103,7 +1110,7 @@ html { scroll-behavior: smooth; }
             <div class="oh-lane__head"><span>Approved – in repair</span><span class="oh-count">1</span></div>
             <article class="oh-wo">
               <div class="oh-wo__head"><span>RO-1039</span><span class="oh-tag">Bay 05</span></div>
-              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Grace Kim</span><span class="oh-small">2017 Mazda CX-5</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Rear brake pads</span><span class="oh-data">$240</span><span class="oh-status oh-status--red" style="justify-self:start">Needs attention</span></div></div>
+              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Grace Kim</span><span class="oh-small">2017 Mazda CX-5</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Rear brake pads</span><span class="oh-data">$240.00</span><span class="oh-status oh-status--red" style="justify-self:start">Needs attention</span></div></div>
               <div class="oh-wo__foot"><span class="oh-wait"><svg class="oh-icon oh-icon--16"><use href="#i-clock"/></svg>1 h 05 min</span><button class="oh-btn oh-btn--secondary oh-btn--sm" type="button">Mark ready</button></div>
             </article>
           </div>
@@ -1111,7 +1118,7 @@ html { scroll-behavior: smooth; }
             <div class="oh-lane__head"><span>Ready for pickup</span><span class="oh-count">1</span></div>
             <article class="oh-wo">
               <div class="oh-wo__head"><span>RO-1035</span><span class="oh-tag">Lot</span></div>
-              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Leo Martins</span><span class="oh-small">2021 Kia Soul</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Oil change</span><span class="oh-data">$90</span><span class="oh-status oh-status--amber" style="justify-self:start">Plan soon</span></div></div>
+              <div class="oh-wo__body"><div><span class="oh-h3" style="display:block;font-size:17px">Leo Martins</span><span class="oh-small">2021 Kia Soul</span></div><div style="display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px"><span>Oil change</span><span class="oh-data">$90.00</span><span class="oh-status oh-status--amber" style="justify-self:start">Plan soon</span></div></div>
               <div class="oh-wo__foot"><span class="oh-wait"><svg class="oh-icon oh-icon--16"><use href="#i-clock"/></svg>25 min</span><span class="oh-caption">Texted 10:05</span></div>
             </article>
           </div>
@@ -1272,7 +1279,9 @@ html { scroll-behavior: smooth; }
     ["--oh-blue-text", "Blue text", "Links, labels, small blue text.", "On white 5.3 : 1"],
     ["--oh-blue-tint", "Blue tint", "Hover, selected row, info status.", ""],
     ["--oh-teal", "Teal", "Primary buttons, done stages, ready status.", "White on it 6.0 : 1"],
-    ["--oh-teal-tint", "Teal tint", "Background of completed status.", ""]
+    ["--oh-teal-tint", "Teal tint", "Background of completed status.", ""],
+    ["--oh-muted-on-teal", "Muted on teal", "Confirmation labels on teal.", ""],
+    ["--oh-text-on-teal", "Text on teal", "Supporting text on teal.", ""]
   ]);
   sw("sw-status", [
     ["--oh-red", "Red", "Needs attention, errors, late waits, destructive confirm.", "On tint 4.9 : 1"],
@@ -1284,6 +1293,7 @@ html { scroll-behavior: smooth; }
   sw("sw-neutral", [
     ["--oh-canvas", "Canvas", "Page background.", "Navy on it 13.1 : 1"],
     ["--oh-paper", "Paper", "Cards, panels, inputs, dialogs.", ""],
+    ["--oh-surface-subtle", "Subtle surface", "Hovered table rows, work order headers and evidence.", ""],
     ["--oh-muted", "Muted", "Secondary text.", "On white 6.1 : 1"],
     ["--oh-line", "Line", "Dividers and card borders only.", ""],
     ["--oh-line-strong", "Line strong", "Input and button borders.", "UI 3.3 : 1"],
@@ -1325,11 +1335,32 @@ html { scroll-behavior: smooth; }
     const b = e.target.closest("button"); if (!b) return;
     g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
   }));
-  const tOut = { "Now": "Now · lowest risk · $235", "3 months": "3 months · risk rises · est. $235–$310", "6 months": "6 months · may damage rotor · est. $310–$520" };
-  document.getElementById("timing").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    e.currentTarget.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    document.getElementById("timing-out").textContent = tOut[b.textContent.trim()];
+  const tOut = { "Now": "Now · lowest risk · $235.00", "3 months": "3 months · risk rises · est. $235.00–$310.00", "6 months": "6 months · may damage rotor · est. $310.00–$520.00" };
+  function bindTimingPicker(id, update) {
+    const group = document.getElementById(id);
+    const options = Array.from(group.querySelectorAll('[role="radio"]'));
+    function select(option) {
+      options.forEach(item => {
+        item.setAttribute("aria-checked", String(item === option));
+        item.tabIndex = item === option ? 0 : -1;
+      });
+      option.focus();
+      update(option.textContent.trim());
+    }
+    group.addEventListener("click", event => {
+      const option = event.target.closest('[role="radio"]');
+      if (option) select(option);
+    });
+    group.addEventListener("keydown", event => {
+      const offset = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+      const index = options.indexOf(event.target);
+      if (!offset || index < 0) return;
+      event.preventDefault();
+      select(options[(index + offset + options.length) % options.length]);
+    });
+  }
+  bindTimingPicker("timing", label => {
+    document.getElementById("timing-out").textContent = tOut[label];
   });
   // Pattern samples
   document.querySelectorAll(".oh-term").forEach(t => t.addEventListener("click", () => {
@@ -1338,14 +1369,12 @@ html { scroll-behavior: smooth; }
     t.setAttribute("aria-expanded", String(open)); pop.hidden = !open;
   }));
   const pTiming = {
-    "Now": ["Lowest risk", "Replacing pads now protects the brake disc (rotor) from further wear.", "Now · $260"],
-    "3 months": ["Risk rises", "Pads keep wearing and braking response drops.", "Est. $260–$330"],
-    "6 months": ["May damage the rotor", "Metal can reach the rotor, and the rotor may need replacing.", "Est. $310–$520"]
+    "Now": ["Lowest risk", "Replacing pads now protects the brake disc (rotor) from further wear.", "Now · $260.00"],
+    "3 months": ["Risk rises", "Pads keep wearing and braking response drops.", "Est. $260.00–$330.00"],
+    "6 months": ["May damage the rotor", "Metal can reach the rotor, and the rotor may need replacing.", "Est. $310.00–$520.00"]
   };
-  document.getElementById("p-timing").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    e.currentTarget.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    const [h, r, c] = pTiming[b.textContent.trim()];
+  bindTimingPicker("p-timing", label => {
+    const [h, r, c] = pTiming[label];
     document.getElementById("p-timing-head").textContent = h;
     document.getElementById("p-timing-risk").textContent = r;
     document.getElementById("p-timing-cost").textContent = c;
